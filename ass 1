@@ -1,0 +1,74 @@
+// Abstract class
+abstract class SmartDevice {
+    String brand;
+
+    SmartDevice(String brand) {
+        this.brand = brand;
+    }
+
+    // Abstract method - must be implemented in child classes
+    abstract void turnOn();
+
+    // Concrete method - shared by all devices
+    void connectToWiFi() {
+        System.out.println(brand + " device is connecting to WiFi...");
+    }
+}
+
+// Concrete class 1
+class SmartPhone extends SmartDevice {
+    SmartPhone(String brand) {
+        super(brand);
+    }
+
+    @Override
+    void turnOn() {
+        System.out.println(brand + " Smartphone is powering on with a button press...");
+    }
+}
+
+// Concrete class 2
+class SmartWatch extends SmartDevice {
+    SmartWatch(String brand) {
+        super(brand);
+    }
+
+    @Override
+    void turnOn() {
+        System.out.println(brand + " SmartWatch is powering on with a touch screen...");
+    }
+}
+
+// Concrete class 3
+class SmartTV extends SmartDevice {
+    SmartTV(String brand) {
+        super(brand);
+    }
+
+    @Override
+    void turnOn() {
+        System.out.println(brand + " SmartTV is powering on with a remote...");
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        // SmartDevice device = new SmartDevice("Generic"); // ❌ Not allowed (abstract)
+
+        // Concrete classes can be instantiated
+        SmartDevice phone = new SmartPhone("Samsung");
+        SmartDevice watch = new SmartWatch("Apple");
+        SmartDevice tv = new SmartTV("Sony");
+
+        // Demonstrating polymorphism
+        phone.turnOn();
+        phone.connectToWiFi();
+
+        watch.turnOn();
+        watch.connectToWiFi();
+
+        tv.turnOn();
+        tv.connectToWiFi();
+    }
+}
